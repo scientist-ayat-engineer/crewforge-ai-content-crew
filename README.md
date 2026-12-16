@@ -24,7 +24,7 @@ Enter a topic. Five CrewAI agents research it, outline it, write it, fact-check 
 ![Tests](https://img.shields.io/badge/tests-pytest-22d3ee?style=for-the-badge&logo=pytest&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-e879f9?style=for-the-badge)
 
-**[Live Demo](https://YOUR-VERCEL-APP.vercel.app)** &nbsp;|&nbsp; **[API Docs](https://YOUR-VERCEL-APP.vercel.app/api/docs)** &nbsp;|&nbsp; **[Report Issue](../../issues)**
+**[Live Demo](https://crewforge-ai-content-crew.vercel.app)** &nbsp;|&nbsp; **[API Docs](https://crewforge-ai-content-crew.vercel.app/api/docs)** &nbsp;|&nbsp; **[Report Issue](../../issues)**
 
 </div>
 
@@ -117,7 +117,7 @@ Agents live in `backend/app/agents.py`, their tasks in `backend/app/tasks.py` an
 
 ## Tech Stack
 
-- **AI:** CrewAI, Groq (`llama-3.3-70b-versatile` by default), optional Serper web search
+- **AI:** CrewAI, Groq (`openai/gpt-oss-120b` by default), optional Serper web search
 - **Backend:** Python 3.11, FastAPI, Uvicorn, Pydantic
 - **Frontend:** HTML5, CSS3, vanilla JavaScript (no build step)
 - **Testing and quality:** pytest, httpx, Ruff
@@ -191,7 +191,7 @@ Open **http://localhost:8000**. The backend also serves the frontend.
 | Variable | Default | Description |
 |---|---|---|
 | `GROQ_API_KEY` | none | Groq API key. If empty, demo mode is used |
-| `CREW_MODEL` | `groq/llama-3.3-70b-versatile` | Model used by every agent |
+| `CREW_MODEL` | `openai/gpt-oss-120b` | Model used by every agent |
 | `SERPER_API_KEY` | none | Optional. Gives the Research Agent live web search |
 | `DEMO_MODE` | `false` | Force the offline simulation |
 | `CORS_ORIGINS` | `*` | Comma-separated allowed origins |
