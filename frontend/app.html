@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CrewForge app | Run the crew</title>
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="wrap"><a class="brand" href="index.html"><img src="assets/logo.svg" alt="">CrewForge</a>
+<button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">&#9776;</button>
+<nav class="menu" id="menu" aria-label="Main"><a href="index.html#features">Features</a><a href="index.html#how">How it works</a><a href="index.html#agents">Agents</a><a href="index.html#cicd">CI/CD</a><a class="btn btn-primary btn-sm" href="app.html">Launch app</a></nav></div></header>
+<main id="main" class="wrap app-shell">
+<aside class="side"><h2>History <button class="link-btn" id="clear" type="button">Clear</button></h2><ul class="hist" id="hist"></ul><p class="empty" id="histEmpty">Your finished runs appear here.</p></aside>
+<div>
+<section class="panel"><h1>New run</h1><p class="sub">Enter a topic and the crew will research and write it.</p>
+<form class="form" id="form"><input id="topic" name="topic" type="text" maxlength="200" required minlength="3" placeholder="Impact of Artificial Intelligence in Healthcare" aria-label="Topic"><button class="btn btn-primary" id="run" type="submit">Run crew</button></form>
+<div class="chips" id="chips"><button type="button" class="chip">Impact of Artificial Intelligence in Healthcare</button><button type="button" class="chip">Future of renewable energy</button><button type="button" class="chip">Cybersecurity for small businesses</button></div>
+<p class="err" id="err" role="alert"></p></section>
+<section class="panel" aria-live="polite"><div class="pipe" id="pipe"></div><div class="bar" aria-hidden="true"><div id="bar"></div></div><div class="term" id="term" role="log"><span>Waiting for a topic.</span></div></section>
+<section class="panel"><div class="tabs" role="tablist" id="tabs"></div><div class="doc" id="doc"><p class="placeholder">Results appear here when the crew finishes.</p></div></section>
+</div></main>
+<script src="js/config.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

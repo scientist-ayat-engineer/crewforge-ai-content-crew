@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CrewForge | AI research and content crew</title>
+<meta name="description" content="Enter a topic and five CrewAI agents research, outline, write, fact-check and SEO-optimise an article for you.">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="wrap"><a class="brand" href="index.html"><img src="assets/logo.svg" alt="">CrewForge</a>
+<button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">&#9776;</button>
+<nav class="menu" id="menu" aria-label="Main"><a href="index.html#features">Features</a><a href="index.html#how">How it works</a><a href="index.html#agents">Agents</a><a href="index.html#cicd">CI/CD</a><a class="btn btn-primary btn-sm" href="app.html">Launch app</a></nav></div></header>
+<main id="main">
+<section class="hero"><div class="wrap hero-grid">
+<div>
+<span class="pill load"><span class="pulse-dot"></span>Built with CrewAI, tested and deployed by CI/CD</span>
+<h1 class="load">Five AI agents turn one topic into a finished <span class="glow">article</span></h1>
+<p class="lead load">Type a topic like <em>Impact of Artificial Intelligence in Healthcare</em>. A research agent, strategist, writer, fact-checking editor and SEO specialist work through it in order and hand you the final report.</p>
+<div class="cta load"><a class="btn btn-primary" href="app.html">Run the crew</a><a class="btn btn-ghost" href="#how">See how it works</a></div>
+<div class="facts load"><div><strong>5</strong><span>specialist agents</span></div><div><strong>1</strong><span>topic in, full report out</span></div><div><strong>0</strong><span>manual deploy steps</span></div></div>
+</div>
+<aside class="signal" aria-label="Crew pipeline preview"><div class="signal-head"><span>crew.kickoff()</span><span>sequential</span></div>
+<div class="nodes">
+<div class="node"><i>1</i><div><b>Research Agent</b><span>Collects findings</span></div></div>
+<div class="node"><i>2</i><div><b>Content Strategist</b><span>Outline and audience</span></div></div>
+<div class="node"><i>3</i><div><b>Content Writer</b><span>Drafts the article</span></div></div>
+<div class="node"><i>4</i><div><b>Editor &amp; Fact-Checker</b><span>Verifies every claim</span></div></div>
+<div class="node"><i>5</i><div><b>SEO Agent</b><span>Title, meta, keywords</span></div></div>
+</div></aside></div></section>
+
+<section id="features"><div class="wrap"><div class="sec-head"><h2>Everything an editorial desk does, without the desk</h2><p>Each agent has one job and builds on the work before it, so the final article stays grounded in the research.</p></div>
+<div class="bento">
+<div class="cell c-a"><span class="tag">fact-checking</span><h3>Claims are checked against the research</h3><p>The editor compares every statement with the research brief and lists what it verified or removed.</p></div>
+<div class="cell c-b"><span class="tag">seo</span><h3>Search metadata included</h3><p>Get an SEO title, meta description, keywords and suggested headings with the article.</p></div>
+<div class="cell c-c"><h3>Live progress</h3><p>Watch each agent start and finish while the crew runs.</p></div>
+<div class="cell c-d"><h3>Download as Markdown</h3><p>Copy or download the final article with its SEO details.</p></div>
+<div class="cell c-e"><h3>History</h3><p>Reopen earlier topics and their results in the app.</p></div>
+</div></div></section>
+
+<section id="how"><div class="wrap"><div class="sec-head"><h2>From topic to report in four steps</h2></div>
+<ol class="flow" style="padding:0;margin:0">
+<li><h3>Enter a topic</h3><p>Any subject you want researched and written up.</p></li>
+<li><h3>The crew works</h3><p>Five agents pass their results down the line.</p></li>
+<li><h3>Review the result</h3><p>Read the article, research, outline and SEO tabs.</p></li>
+<li><h3>Export</h3><p>Copy it or download it as a Markdown file.</p></li></ol></div></section>
+
+<section id="agents"><div class="wrap"><div class="sec-head"><h2>Meet the crew</h2><p>Defined in <code>backend/app/agents.py</code> and wired together in <code>tasks.py</code>.</p></div>
+<div class="roster">
+<div class="agent-row"><span class="n">1</span><h3>Research Agent</h3><p>Collects relevant information about the topic and identifies key findings.</p><code>research</code></div>
+<div class="agent-row"><span class="n">2</span><h3>Content Strategist</h3><p>Creates an outline, identifies the target audience and organises the research into sections.</p><code>strategy</code></div>
+<div class="agent-row"><span class="n">3</span><h3>Content Writer</h3><p>Writes a structured article based on the research and the outline.</p><code>writer</code></div>
+<div class="agent-row"><span class="n">4</span><h3>Editor &amp; Fact-Checker</h3><p>Reviews clarity, grammar and consistency, and checks claims against the research.</p><code>editor</code></div>
+<div class="agent-row"><span class="n">5</span><h3>SEO Agent</h3><p>Generates an SEO title, meta description, keywords and suggested headings.</p><code>seo</code></div>
+</div></div></section>
+
+<section id="cicd"><div class="wrap"><div class="sec-head"><h2>Every push is tested, then shipped</h2><p>GitHub Actions lints and tests the code. Approved changes on <code>main</code> deploy the API to Render and the website to Vercel.</p></div>
+<div class="chain"><span class="stage">Push</span><span class="arrow"></span><span class="stage">Lint</span><span class="arrow"></span><span class="stage">Test</span><span class="arrow"></span><span class="stage">Build</span><span class="arrow"></span><span class="stage">Deploy</span></div></div></section>
+
+<section><div class="wrap"><div class="final"><h2>Give the crew a topic</h2><p>It takes about a minute. No sign-up needed.</p><a class="btn btn-primary" href="app.html">Open the app</a></div></div></section>
+</main>
+<footer><div class="wrap"><span>CrewForge &middot; AI Research &amp; Content Creation Crew</span><span>Saylani IT Training &middot; Artificial Intelligence and Data Science</span></div></footer>
+<script src="js/landing.js"></script>
+</body>
+</html>
