@@ -9,16 +9,32 @@
     term: $("#term"), tabs: $("#tabs"), doc: $("#doc"), hist: $("#hist"), histEmpty: $("#histEmpty") };
   let run = null, tab = "article", seen = [];
 
-  // ---- tiny safe markdown renderer (input is escaped first) ----
+    // ---- small safe markdown renderer (input is HTML-escaped first) ----
   const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-  const inline = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/\*(.+?)\*/g, "<em>$1</em>").replace(/`(.+?)`/g, "<code>$1</code>");
+  const inline = (s) => esc(s)
+    .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+    .replace(/\*(.+?)\*/g, "<em>$1</em>")
+    .replace(/`(.+?)`/g, "<code>$1</code>")
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)"']+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+  const cells = (row) => row.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map((c) => c.trim());
+  const isSep = (row) => /^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\|?\s*$/.test(row);
   function md(src) {
     const out = []; let list = null;
     const close = () => { if (list) { out.push(`</${list}>`); list = null; } };
-    for (const line of src.split("\n")) {
-      let m;
-      if ((m = line.match(/^(#{1,4})\s+(.*)/))) { close(); const n = m[1].length + 1; out.push(`<h${n}>${inline(m[2])}</h${n}>`); }
-      else if ((m = line.match(/^\s*[-*]\s+(.*)/))) { if (list !== "ul") { close(); out.push("<ul>"); list = "ul"; } out.push(`<li>${inline(m[1])}</li>`); }
+    const lines = src.split("\n");
+    for (let i = 0; i < lines.length; i++) {
+      const line = lines[i]; let m;
+      if (line.trim().startsWith("|") && i + 1 < lines.length && isSep(lines[i + 1])) {
+        close();
+        const head = cells(line), body = []; i += 2;
+        while (i < lines.length && lines[i].trim().startsWith("|")) { body.push(cells(lines[i])); i++; }
+        i--;
+        out.push('<div class="tbl"><table><thead><tr>' + head.map((c) => `<th>${inline(c)}</th>`).join("") + "</tr></thead><tbody>"
+          + body.map((r) => "<tr>" + r.map((c) => `<td>${inline(c)}</td>`).join("") + "</tr>").join("") + "</tbody></table></div>");
+      } else if (/^\s*([-*_])(\s*\1){2,}\s*$/.test(line)) { close(); out.push("<hr>"); }
+      else if ((m = line.match(/^(#{1,6})\s+(.*)/))) { close(); const n = Math.min(m[1].length + 1, 6); out.push(`<h${n}>${inline(m[2])}</h${n}>`); }
+      else if ((m = line.match(/^\s*>\s?(.*)/))) { close(); out.push(`<blockquote>${inline(m[1])}</blockquote>`); }
+      else if ((m = line.match(/^\s*[-*\u2022]\s+(.*)/))) { if (list !== "ul") { close(); out.push("<ul>"); list = "ul"; } out.push(`<li>${inline(m[1])}</li>`); }
       else if ((m = line.match(/^\s*\d+\.\s+(.*)/))) { if (list !== "ol") { close(); out.push("<ol>"); list = "ol"; } out.push(`<li>${inline(m[1])}</li>`); }
       else if (!line.trim()) close();
       else { close(); out.push(`<p>${inline(line)}</p>`); }

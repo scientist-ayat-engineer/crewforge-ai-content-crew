@@ -151,3 +151,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   .menu.open{display:flex}.burger{display:block}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.load,.signal{opacity:1;transform:none}}
+
+
+/* rendered markdown */
+.doc hr{border:0;border-top:1px solid var(--line);margin:22px 0}
+.doc .tbl{overflow-x:auto;margin:14px 0}
+.doc table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.5}
+.doc th,.doc td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+.doc th{background:var(--panel2);color:var(--cyan);font-family:var(--display);font-weight:600}
+.doc tbody tr:nth-child(even){background:rgba(255,255,255,.025)}
+.doc blockquote{margin:14px 0;padding:4px 16px;border-left:3px solid var(--mag);color:var(--muted)}
+.doc a{color:var(--cyan)}
+.doc strong{color:#fff}
+.doc ul,.doc ol{padding-left:24px}
