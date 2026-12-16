@@ -35,7 +35,15 @@ def run_crew(topic: str, on_start: StartCb, on_done: DoneCb) -> None:
     from .agents import build_agents
     from .tasks import build_tasks
 
-    llm = LLM(model=settings.model, api_key=settings.groq_api_key, temperature=0.4)
+    # Groq exposes an OpenAI-compatible API, so the native OpenAI provider of CrewAI is used.
+    # This avoids the heavy optional LiteLLM dependency.
+    model = settings.model.removeprefix("groq/")
+    llm = LLM(
+        model=f"openai/{model}",
+        base_url=settings.llm_base_url,
+        api_key=settings.groq_api_key,
+        temperature=0.4,
+    )
     tools = []
     if settings.serper_api_key:
         try:  # crewai-tools is optional to keep the serverless bundle small

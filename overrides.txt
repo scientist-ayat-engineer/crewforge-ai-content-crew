@@ -1,0 +1,3 @@
+lancedb; sys_platform == 'never'
+pyarrow; sys_platform == 'never'
+uv; sys_platform == 'never'

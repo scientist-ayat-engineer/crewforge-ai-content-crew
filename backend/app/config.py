@@ -15,7 +15,8 @@ class Settings:
 
     def __init__(self) -> None:
         self.groq_api_key: str = os.getenv("GROQ_API_KEY", "").strip()
-        self.model: str = os.getenv("CREW_MODEL", "groq/llama-3.3-70b-versatile")
+        self.model: str = os.getenv("CREW_MODEL", "llama-3.3-70b-versatile")
+        self.llm_base_url: str = os.getenv("LLM_BASE_URL", "https://api.groq.com/openai/v1")
         self.serper_api_key: str = os.getenv("SERPER_API_KEY", "").strip()
         self.demo_mode: bool = _flag("DEMO_MODE") or not self.groq_api_key
         self.demo_step_delay: float = float(os.getenv("DEMO_STEP_DELAY", "1.6"))
