@@ -259,6 +259,8 @@ firebase deploy --only hosting
 
 Firebase serves only static files, so the site there calls the API on Vercel.
 
+---
+
 ### 3. GitHub secrets for auto-deploy
 
 | Secret | Where to find it |
